@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listings - Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>L&F Portal</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="listings.html" class="active"><i class="fas fa-list"></i> Listings</a>
+        <a href="chat.html"><i class="fas fa-comment-dots"></i> Chat</a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-secondary btn-block"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header">
+        <h2>All Listings</h2>
+        <button id="newPostBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Post Item</button>
+      </header>
+
+      <div class="content-wrapper">
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-type="all">All</button>
+          <button class="tab-btn" data-type="lost">Lost</button>
+          <button class="tab-btn" data-type="found">Found</button>
+        </div>
+
+        <div class="cards-grid" id="allListingsGrid">
+          <!-- Items here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal for New Post -->
+  <div id="postModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Post an Item</h2>
+      <form id="postForm" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Type</label>
+          <select id="postType" required>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Item Name</label>
+          <input type="text" id="postName" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="postDesc" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Location (where lost/found)</label>
+          <input type="text" id="postLocation" required>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="postDate" required>
+        </div>
+        <div class="form-group">
+          <label>Image Upload</label>
+          <input type="file" id="postImage" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/listings.js"></script>
+</body>
+</html>

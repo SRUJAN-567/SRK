@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>L&F Portal</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="listings.html"><i class="fas fa-list"></i> Listings</a>
+        <a href="chat.html"><i class="fas fa-comment-dots"></i> Chat <span class="badge" id="chatBadge" style="display:none"></span></a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-secondary btn-block"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-header">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search items, locations...">
+          <select id="filterCategory">
+            <option value="">All Categories</option>
+            <option value="lost">Lost Items</option>
+            <option value="found">Found Items</option>
+          </select>
+        </div>
+        <div class="user-info" id="topUserInfo">
+          <!-- Populated via JS -->
+        </div>
+      </header>
+
+      <div class="content-wrapper">
+        <h1 class="page-title">Dashboard</h1>
+        
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Lost Items</h3>
+            <p class="stat-num" id="statLost">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Found Items</h3>
+            <p class="stat-num" id="statFound">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Resolved Claims</h3>
+            <p class="stat-num" id="statResolved">0</p>
+          </div>
+        </div>
+
+        <!-- Sections -->
+        <div class="items-sections">
+          <section class="item-section">
+            <h2 class="section-title">Today's Lost/Found</h2>
+            <div class="cards-grid" id="todayItemsGrid">
+              <!-- Cards here -->
+            </div>
+          </section>
+
+          <section class="item-section">
+            <h2 class="section-title">Yesterday's Items</h2>
+            <div class="cards-grid" id="yesterdayItemsGrid">
+              <!-- Cards here -->
+            </div>
+          </section>
+
+          <section class="item-section">
+            <h2 class="section-title">Upcoming / Other Items</h2>
+            <div class="cards-grid" id="upcomingItemsGrid">
+              <!-- Cards here -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

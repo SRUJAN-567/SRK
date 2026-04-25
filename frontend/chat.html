@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat - Campus Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4F46E5">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>L&F Portal</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+        <a href="listings.html"><i class="fas fa-list"></i> Listings</a>
+        <a href="chat.html" class="active"><i class="fas fa-comment-dots"></i> Chat</a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-secondary btn-block"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content no-padding flex-row">
+      <!-- Chat List -->
+      <div class="chat-list-container">
+        <div class="chat-header-small">
+          <h3>Recent Chats</h3>
+        </div>
+        <div class="chat-list" id="chatList">
+          <!-- Chat items populated by JS -->
+        </div>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="chat-window" id="chatWindow" style="display: none;">
+        <div class="chat-window-header" id="chatWindowHeader">
+          <!-- Selected chat info -->
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <!-- Messages populated by JS -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="messageInput" placeholder="Type a message...">
+          <button id="sendMsgBtn" class="btn btn-primary"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+      
+      <div class="chat-placeholder" id="chatPlaceholder">
+        <div class="placeholder-content">
+          <i class="fas fa-comments"></i>
+          <h3>Select a chat to start messaging</h3>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
